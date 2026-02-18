@@ -25,6 +25,7 @@ import {TidalDeviceBox} from "./audio-effects/TidalDeviceBox"
 import {DattorroReverbDeviceBox} from "./audio-effects/DattorroReverbDeviceBox"
 import {GateDeviceBox} from "./audio-effects/GateDeviceBox"
 import {NeuralAmpDeviceBox} from "./audio-effects/NeuralAmpDeviceBox"
+import {SculptDeviceBox} from "./audio-effects/SculptDeviceBox"
 
 export const DeviceDefinitions = [
     UnknownAudioEffectDevice,
@@ -42,6 +43,7 @@ export const DeviceDefinitions = [
     FoldDeviceBox,
     TidalDeviceBox,
     RevampDeviceBox,
+    SculptDeviceBox,
     ReverbDeviceBox,
     VaporisateurDeviceBox,
     MIDIOutputDeviceBox,

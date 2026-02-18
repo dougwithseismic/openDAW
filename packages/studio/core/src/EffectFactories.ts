@@ -18,6 +18,7 @@ import {
     PitchDeviceBox,
     RevampDeviceBox,
     ReverbDeviceBox,
+    SculptDeviceBox,
     StereoToolDeviceBox,
     TidalDeviceBox,
     VelocityDeviceBox,
@@ -277,6 +278,21 @@ export namespace EffectFactories {
             })
     }
 
+    export const Sculpt: EffectFactory = {
+        defaultName: "Sculpt",
+        defaultIcon: IconSymbol.EQ,
+        description: "8-band parametric EQ with interactive frequency curve editing",
+        manualPage: DeviceManualUrls.Sculpt,
+        separatorBefore: false,
+        type: "audio",
+        create: ({boxGraph}, hostField, index): SculptDeviceBox =>
+            SculptDeviceBox.create(boxGraph, UUID.generate(), (box) => {
+                EffectParameterDefaults.defaultSculptDeviceBox(box)
+                box.index.setValue(index)
+                box.host.refer(hostField)
+            })
+    }
+
     export const NeuralAmp: EffectFactory = {
         defaultName: "Neural Amp",
         defaultIcon: IconSymbol.NeuralAmp,
@@ -364,6 +380,7 @@ export namespace EffectFactories {
         Reverb,
         DattorroReverb,
         Revamp,
+        Sculpt,
         Crusher,
         Fold,
         Tidal,

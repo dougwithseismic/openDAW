@@ -19,6 +19,7 @@ import {
     PlayfieldSampleBox,
     RevampDeviceBox,
     ReverbDeviceBox,
+    SculptDeviceBox,
     SoundfontDeviceBox,
     StereoToolDeviceBox,
     TapeDeviceBox,
@@ -50,6 +51,7 @@ import {
     PlayfieldSampleBoxAdapter,
     RevampDeviceBoxAdapter,
     ReverbDeviceBoxAdapter,
+    SculptDeviceBoxAdapter,
     SoundfontDeviceBoxAdapter,
     StereoToolDeviceBoxAdapter,
     TapeDeviceBoxAdapter,
@@ -63,6 +65,7 @@ import {
 import {DelayDeviceEditor} from "@/ui/devices/audio-effects/DelayDeviceEditor.tsx"
 import {ReverbDeviceEditor} from "@/ui/devices/audio-effects/ReverbDeviceEditor.tsx"
 import {RevampDeviceEditor} from "@/ui/devices/audio-effects/RevampDeviceEditor.tsx"
+import {SculptDeviceEditor} from "@/ui/devices/audio-effects/SculptDeviceEditor.tsx"
 import {ModularDeviceEditor} from "@/ui/devices/audio-effects/ModularDeviceEditor.tsx"
 import {asDefined, Lifecycle} from "@opendaw/lib-std"
 import {Box} from "@opendaw/lib-box"
@@ -252,6 +255,12 @@ export namespace DeviceEditorFactory {
                 <RevampDeviceEditor lifecycle={lifecycle}
                                     service={service}
                                     adapter={service.project.boxAdapters.adapterFor(box, RevampDeviceBoxAdapter)}
+                                    deviceHost={deviceHost}/>
+            ),
+            visitSculptDeviceBox: (box: SculptDeviceBox) => (
+                <SculptDeviceEditor lifecycle={lifecycle}
+                                    service={service}
+                                    adapter={service.project.boxAdapters.adapterFor(box, SculptDeviceBoxAdapter)}
                                     deviceHost={deviceHost}/>
             ),
             visitModularDeviceBox: (box: ModularDeviceBox) => (

@@ -54,6 +54,7 @@ import {
     PlayfieldSampleBox,
     RevampDeviceBox,
     ReverbDeviceBox,
+    SculptDeviceBox,
     RootBox,
     SignatureEventBox,
     SoundfontDeviceBox,
@@ -79,6 +80,7 @@ import {AudioUnitBoxAdapter} from "./audio-unit/AudioUnitBoxAdapter"
 import {DelayDeviceBoxAdapter} from "./devices/audio-effects/DelayDeviceBoxAdapter"
 import {ReverbDeviceBoxAdapter} from "./devices/audio-effects/ReverbDeviceBoxAdapter"
 import {RevampDeviceBoxAdapter} from "./devices/audio-effects/RevampDeviceBoxAdapter"
+import {SculptDeviceBoxAdapter} from "./devices/audio-effects/SculptDeviceBoxAdapter"
 import {AudioFileBoxAdapter} from "./audio/AudioFileBoxAdapter"
 import {AudioRegionBoxAdapter} from "./timeline/region/AudioRegionBoxAdapter"
 import {TimelineBoxAdapter} from "./timeline/TimelineBoxAdapter"
@@ -235,6 +237,7 @@ export class BoxAdapters implements Terminable {
             visitPlayfieldSampleBox: (box: PlayfieldSampleBox) => new PlayfieldSampleBoxAdapter(this.#context, box),
             visitRevampDeviceBox: (box: RevampDeviceBox) => new RevampDeviceBoxAdapter(this.#context, box),
             visitReverbDeviceBox: (box: ReverbDeviceBox) => new ReverbDeviceBoxAdapter(this.#context, box),
+            visitSculptDeviceBox: (box: SculptDeviceBox) => new SculptDeviceBoxAdapter(this.#context, box),
             visitRootBox: (box: RootBox): BoxAdapter => new RootBoxAdapter(this.#context, box),
             visitSoundfontDeviceBox: (box: SoundfontDeviceBox) => new SoundfontDeviceBoxAdapter(this.#context, box),
             visitSoundfontFileBox: (box: SoundfontFileBox) => new SoundfontFileBoxAdapter(this.#context, box),

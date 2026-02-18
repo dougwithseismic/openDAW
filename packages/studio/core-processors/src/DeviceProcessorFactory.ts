@@ -17,6 +17,7 @@ import {
     PlayfieldDeviceBox,
     RevampDeviceBox,
     ReverbDeviceBox,
+    SculptDeviceBox,
     SoundfontDeviceBox,
     StereoToolDeviceBox,
     TapeDeviceBox,
@@ -46,6 +47,7 @@ import {
     PlayfieldDeviceBoxAdapter,
     RevampDeviceBoxAdapter,
     ReverbDeviceBoxAdapter,
+    SculptDeviceBoxAdapter,
     SoundfontDeviceBoxAdapter,
     StereoToolDeviceBoxAdapter,
     TapeDeviceBoxAdapter,
@@ -66,6 +68,7 @@ import {TapeDeviceProcessor} from "./devices/instruments/TapeDeviceProcessor"
 import {ArpeggioDeviceProcessor} from "./devices/midi-effects/ArpeggioDeviceProcessor"
 import {PitchDeviceProcessor} from "./devices/midi-effects/PitchDeviceProcessor"
 import {RevampDeviceProcessor} from "./devices/audio-effects/RevampDeviceProcessor"
+import {SculptDeviceProcessor} from "./devices/audio-effects/SculptDeviceProcessor"
 import {ReverbDeviceProcessor} from "./devices/audio-effects/ReverbDeviceProcessor"
 import {NanoDeviceProcessor} from "./devices/instruments/NanoDeviceProcessor"
 import {PlayfieldDeviceProcessor} from "./devices/instruments/PlayfieldDeviceProcessor"
@@ -153,6 +156,8 @@ export namespace AudioEffectDeviceProcessorFactory {
                 new ReverbDeviceProcessor(context, context.boxAdapters.adapterFor(box, ReverbDeviceBoxAdapter)),
             visitRevampDeviceBox: (box: RevampDeviceBox): AudioEffectDeviceProcessor =>
                 new RevampDeviceProcessor(context, context.boxAdapters.adapterFor(box, RevampDeviceBoxAdapter)),
+            visitSculptDeviceBox: (box: SculptDeviceBox): AudioEffectDeviceProcessor =>
+                new SculptDeviceProcessor(context, context.boxAdapters.adapterFor(box, SculptDeviceBoxAdapter)),
             visitModularDeviceBox: (box: ModularDeviceBox): AudioEffectDeviceProcessor =>
                 new NopDeviceProcessor(context, context.boxAdapters.adapterFor(box, ModularDeviceBoxAdapter)),
             visitNeuralAmpDeviceBox: (box: NeuralAmpDeviceBox): AudioEffectDeviceProcessor =>
