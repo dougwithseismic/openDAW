@@ -22,6 +22,10 @@ export namespace EffectParameterDefaults {
             band.slope.setInitValue(0)
             band.shape.setInitValue(0)
         })
+        box.band0.enabled.setInitValue(true)
+        box.band0.frequency.setInitValue(200.0)
+        box.band1.enabled.setInitValue(true)
+        box.band1.frequency.setInitValue(2000.0)
         box.outputGain.setInitValue(0.0)
     }
     export const defaultRevampDeviceBox = (box: RevampDeviceBox) => {

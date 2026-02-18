@@ -251,7 +251,7 @@ export const SculptDeviceEditor = ({adapter, service, lifecycle, deviceHost}: Co
     const subscribeToolbarUpdates = () => {
         const {bands} = adapter.namedParameter
         for (const band of bands) {
-            for (const param of [band.filterType, band.stereoMode, band.dynamicEnabled, band.enabled, band.slope, band.shape] as const) {
+            for (const param of [band.filterType, band.stereoMode, band.dynamicEnabled, band.enabled, band.slope] as const) {
                 lifecycle.own(param.subscribe(() => {
                     if (isDefined(currentSelectedIndex)) {updateToolbar(currentSelectedIndex)}
                 }))
